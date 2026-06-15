@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Find your starting block</title>
+  <meta name="description" content="An 8-week beginner barbell course for adults 50+ with DEXA, monthly check-ins, and small-group coaching." />
+  <meta property="og:title" content="Find your starting block" />
+  <meta property="og:description" content="An 8-week beginner barbell course for adults 50+ with DEXA, monthly check-ins, and small-group coaching." />
+  <meta property="og:type" content="website" />
+  <!-- og:image placeholder: 1200x630 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Find your starting block" />
+  <meta name="twitter:description" content="An 8-week beginner barbell course for adults 50+ with DEXA, monthly check-ins, and small-group coaching." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='52'%3E%F0%9F%AA%B5%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#020a18;--bg-grad:linear-gradient(170deg,#020a18,#041028 40%,#06142e 70%,#020a18);--surface:rgba(8,24,56,0.85);--border:rgba(0,170,255,0.12);--text:#d0e0f0;--text-bright:#e8f0ff;--text-dim:#6888aa;--neon:#00aaff;--cyan:#00e5ff;--green:#00ff88;--amber:#ffaa00;}
+    html.light{--bg:#f4f8ff;--bg-grad:linear-gradient(170deg,#f4f8ff,#edf4ff 40%,#e9f1ff 70%,#f4f8ff);--surface:rgba(255,255,255,0.82);--border:rgba(0,90,160,0.12);--text:#16304f;--text-bright:#081426;--text-dim:#597189;}
+    *{box-sizing:border-box} html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.65} body{background:var(--bg-grad);overflow-x:hidden}
+    .grid,.orb{position:fixed;inset:0;pointer-events:none}.grid{background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 95%)}
+    .orb{width:42vw;height:42vw;border-radius:50%;filter:blur(50px);opacity:.18;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite alternate}
+    .orb.one{top:-10vw;left:-12vw;background:radial-gradient(circle,rgba(0,229,255,.8),transparent 65%)} .orb.two{bottom:-14vw;right:-10vw;background:radial-gradient(circle,rgba(0,170,255,.7),transparent 65%);animation-duration:28s}
+    @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(24px,-18px,0) scale(1.08)}}
+    header{position:sticky;top:0;z-index:20;backdrop-filter:blur(20px);background:color-mix(in srgb,var(--surface) 85%,transparent);border-bottom:1px solid var(--border)}
+    .wrap{width:min(880px,calc(100% - 32px));margin:0 auto}.head{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:var(--text-bright);font-weight:700;letter-spacing:.2px}.badge{padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.03);font-size:12px;color:var(--text-dim)}
+    .toggle{border:1px solid var(--border);background:var(--surface);color:var(--text-bright);border-radius:999px;width:42px;height:42px;cursor:pointer}
+    main{padding:36px 0 56px;position:relative;z-index:1}.panel{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:28px;box-shadow:0 20px 70px rgba(0,0,0,.18);margin:18px 0}
+    h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02;margin:0 0 14px;color:var(--text-bright);letter-spacing:-.04em}.sub{font-size:1.08rem;color:var(--text-dim);max-width:62ch}
+    .cta{display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;border-radius:14px;border:1px solid rgba(0,170,255,.35);background:linear-gradient(135deg,rgba(0,170,255,.18),rgba(0,229,255,.14));color:var(--text-bright);font-weight:700;text-decoration:none;margin-top:18px}
+    .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:18px;border-radius:18px;background:rgba(255,255,255,.02);border:1px solid var(--border)}.card h3,.panel h2{margin:0 0 10px;color:var(--text-bright)}
+    .experience,.faq-item,.result{padding:18px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,.02);margin-top:12px}
+    .quote{font-size:1.02rem;color:var(--text-bright);margin:0 0 8px}.src{color:var(--text-dim);font-size:.93rem}.faq-item summary{cursor:pointer;font-weight:600;color:var(--text-bright)}
+    .quiz{display:grid;gap:14px}.q{display:none}.q.active{display:block}.choices{display:grid;gap:10px;margin-top:10px}.choice{padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.03);cursor:pointer;text-align:left;color:var(--text-bright)}
+    .progress{height:8px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}.bar{height:100%;width:20%;background:linear-gradient(90deg,var(--neon),var(--cyan))}
+    .tier{display:none}.tier.active{display:block}.tier h3{margin-top:0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.secondary{background:transparent;border-color:var(--border)}
+    footer{padding:24px 0 50px;color:var(--text-dim);font-size:.95rem}.small{font-size:.92rem;color:var(--text-dim)}
+    @media (max-width:760px){.cols{grid-template-columns:1fr}.head{padding:14px 0}.panel{padding:20px}.sub{font-size:1rem}}
+  </style>
+  <script>
+    (function(){const s=localStorage.getItem('theme');if(s==='light')document.documentElement.classList.add('light');})();
+  </script>
+</head>
+<body>
+  <div class="grid"></div><div class="orb one"></div><div class="orb two"></div>
+  <header>
+    <div class="wrap head">
+      <div class="brand"><span>🪵</span><span>Longevity Strength</span><span class="badge">Adults 50+</span></div>
+      <button class="toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel">
+      <h1>Start strength where your body is today.</h1>
+      <p class="sub">An 8-week beginner barbell course for adults 50+ with baseline DEXA, monthly progress checks, and small-group coaching.</p>
+      <a class="cta" href="#quiz">Find your starting block</a>
+    </section>
+
+    <section class="panel">
+      <h2>Three reasons this is for you</h2>
+      <div class="cols">
+        <div class="card">You want to stay independent, strong, and confident doing everyday things.</div>
+        <div class="card">You want a programme built around evidence, not gym intimidation.</div>
+        <div class="card">You want a clear first step, not another vague membership.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>What it feels like</h2>
+      <div class="experience"><p class="quote">Walk in, get a baseline DEXA scan, meet your coach, learn the first lifts in a small group, and leave with a simple weekly plan and a progress marker.</p><p class="src">A medical-style start, designed to feel structured and safe.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>What people are already saying</h2>
+      <div class="experience"><p class="quote">“Lack of money for membership fees is one of the most frequently reported barriers to physical activity (40.3%).”</p><p class="src">GymMaster</p></div>
+      <div class="experience"><p class="quote">“Extremely overpriced for a mediocre product”</p><p class="src">Trustpilot review of F45</p></div>
+      <div class="experience"><p class="quote">“I lack the consistent motivation, I guess.”</p><p class="src">Reddit fitness pain-point thread</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>FAQ</h2>
+      <details class="faq-item"><summary>Is this safe if I’m new to lifting?</summary><div class="small">Yes. It is framed as a beginner barbell course with small-group coaching and a structured start.</div></details>
+      <details class="faq-item"><summary>What if I have joint pain or haven’t exercised in years?</summary><div class="small">The qualifier sends lower-confidence visitors to a slower entry tier with extra coaching and simpler progression.</div></details>
+      <details class="faq-item"><summary>Why do I need a DEXA scan?</summary><div class="small">It makes the starting point measurable, which supports the evidence-based, medical-style positioning.</div></details>
+      <details class="faq-item"><summary>Is this for me or for my parent?</summary><div class="small">Both. The page speaks to active adults 50+ and the adult children who want a sensible, credible option.</div></details>
+      <details class="faq-item"><summary>How is this different from a normal gym membership?</summary><div class="small">It begins with assessment, coaching, and progression instead of open-ended access.</div></details>
+    </section>
+
+    <section class="panel" id="quiz">
+      <h2>Is this for you?</h2>
+      <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+      <div class="quiz" id="quizFlow">
+        <div class="q active" data-q="0"><p class="quote">1. How confident are you with barbell-based strength training?</p><div class="choices"><button class="choice" data-score="1">Not confident at all</button><button class="choice" data-score="2">A little confident</button><button class="choice" data-score="3">Fairly confident</button></div></div>
+        <div class="q" data-q="1"><p class="quote">2. What best describes your current weekly activity?</p><div class="choices"><button class="choice" data-score="1">Mostly sedentary or inconsistent</button><button class="choice" data-score="2">Some walking, classes, or light training</button><button class="choice" data-score="3">Already active most weeks</button></div></div>
+        <div class="q" data-q="2"><p class="quote">3. What is your biggest reason for joining?</p><div class="choices"><button class="choice" data-score="1">Rebuild confidence and routine</button><button class="choice" data-score="2">Stay strong and independent</button><button class="choice" data-score="3">Measure progress and level up</button></div></div>
+        <div class="q" data-q="3"><p class="quote">4. What level of guidance do you want?</p><div class="choices"><button class="choice" data-score="1">As much as possible</button><button class="choice" data-score="2">A clear plan and some coaching</button><button class="choice" data-score="3">Enough structure to keep me honest</button></div></div>
+        <div class="q" data-q="4"><p class="quote">5. What feels like your main barrier right now?</p><div class="choices"><button class="choice" data-score="1">Motivation or nerves</button><button class="choice" data-score="2">Not knowing where to start</button><button class="choice" data-score="3">I want a better system</button></div></div>
+        <div class="result" id="result" style="display:none"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Footer</h2>
+      <p class="small">Built for adults 50+ and the family members helping them choose a first, sensible step into longevity-focused strength training.</p>
+    </section>
+  </main>
+  <script>
+    const toggle=document.getElementById('themeToggle');
+    const root=document.documentElement;
+    const saved=localStorage.getItem('theme')||'dark';
+    if(saved==='light'){root.classList.add('light');toggle.textContent='☀';}
+    toggle.onclick=()=>{root.classList.toggle('light');const light=root.classList.contains('light');localStorage.setItem('theme',light?'light':'dark');toggle.textContent=light?'☀':'☾'};
+    const qs=[...document.querySelectorAll('.q')], bar=document.getElementById('bar'), result=document.getElementById('result');
+    let i=0, total=0;
+    document.getElementById('quizFlow').addEventListener('click',e=>{
+      if(!e.target.classList.contains('choice')) return;
+      total+=Number(e.target.dataset.score); qs[i].classList.remove('active'); i++; bar.style.width=((i/5)*100)+'%';
+      if(i<qs.length){qs[i].classList.add('active')} else {result.style.display='block'; let tier, copy, cta;
+        if(total<=7){tier='Foundation Block'; copy='You’ll benefit most from a slower start, extra coaching, and a simpler first phase before full barbell progression.'; cta='Start with Foundation Block';}
+        else if(total<=11){tier='Strength Block'; copy='You’re ready for the full 8-week beginner barbell course with DEXA, monthly checks, and coached progression.'; cta='Book Strength Block';}
+        else {tier='Performance Block'; copy='You’ll move fastest with the programme plus a stronger training schedule and more ambitious targets.'; cta='Choose Performance Block';}
+        result.innerHTML=`<h3>${tier}</h3><p>${copy}</p><div class="actions"><a class="cta" href="#">${cta}</a><a class="cta secondary" href="#quiz">Retake quiz</a></div>`; bar.style.width='100%'; }
+    });
+  </script>
+</body>
+</html>
